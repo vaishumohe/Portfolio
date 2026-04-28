@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaishnavi Mohe – Data Analyst & AI Developer</title>
+<meta name="description" content="Portfolio of Vaishnavi Mohe – Data Analyst, Python Developer & AI enthusiast from Mumbai, India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:      #0a0a0f;
+    --card:    #15151e;
+    --card2:   #191924;
+    --accent:  #7c6ef7;
+    --orange:  #e86c3a;
+    --teal:    #3acde8;
+    --green:   #50dc82;
+    --text:    #f0eeff;
+    --muted:   #7a78a0;
+    --border:  rgba(124,110,247,0.14);
+    --r:       18px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 18px 16px 52px;
+  }
+
+  h1,h2,h3 { font-family: 'Syne', sans-serif; }
+
+  /* ── NAV ── */
+  nav {
+    max-width: 1120px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    background: linear-gradient(135deg, #f0eeff 30%, #7c6ef7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-hire {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    transition: opacity .2s;
+  }
+  .nav-hire:hover { opacity: .85; }
+
+  /* ── PAGE WRAPPER ── */
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  /* ── ROW HELPERS ── */
+  .row      { display: grid; gap: 13px; }
+  .r-2-1    { grid-template-columns: 2fr 1fr; }
+  .r-1      { grid-template-columns: 1fr; }
+  .r-edu    { grid-template-columns: 3fr 2fr; }
+
+  /* ── TILE BASE ── */
+  .tile {
+    background: var(--card);
+    border-radius: var(--r);
+    border: 1px solid var(--border);
+    padding: 28px 30px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .22s ease, border-color .22s ease;
+    opacity: 0;
+    animation: up .55s forwards;
+  }
+  .tile:hover {
+    transform: translateY(-4px);
+    border-color: rgba(124,110,247,.38);
+  }
+
+  @keyframes up {
+    from { opacity:0; transform:translateY(22px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .row:nth-child(1) .tile:nth-child(1){ animation-delay:.06s }
+  .row:nth-child(1) .tile:nth-child(2){ animation-delay:.14s }
+  .row:nth-child(2) .tile             { animation-delay:.21s }
+  .row:nth-child(3) .tile:nth-child(1){ animation-delay:.28s }
+  .row:nth-child(3) .tile:nth-child(2){ animation-delay:.35s }
+  .row:nth-child(4) .tile             { animation-delay:.42s }
+  .row:nth-child(5) .tile:nth-child(1){ animation-delay:.49s }
+  .row:nth-child(5) .tile:nth-child(2){ animation-delay:.56s }
+
+  /* ── LABEL ── */
+  .lbl {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  /* ══════════════ HERO ══════════════ */
+  .tile-hero {
+    background: linear-gradient(135deg,#16161f,#1d1730);
+    padding: 38px 44px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(124,110,247,.1);
+    border: 1px solid rgba(124,110,247,.3);
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+
+  .hero-name {
+    font-size: clamp(36px,5vw,58px);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -1.5px;
+    background: linear-gradient(135deg,#f0eeff 30%,#7c6ef7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 14px;
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.78;
+    max-width: 520px;
+    font-weight: 300;
+    margin-bottom: 22px;
+  }
+
+  /* Social pill buttons inside hero */
+  .social-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .soc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 12.5px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid;
+    transition: opacity .2s, transform .15s;
+  }
+  .soc-btn:hover { opacity:.8; transform:translateY(-1px); }
+
+  .soc-gh  { background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.15); color:var(--text); }
+  .soc-li  { background:rgba(58,205,232,.08);  border-color:rgba(58,205,232,.25);  color:var(--teal); }
+  .soc-wa  { background:rgba(80,220,130,.08);  border-color:rgba(80,220,130,.25);  color:var(--green); }
+
+  .soc-icon { font-size:15px; line-height:1; }
+
+  /* dots decoration */
+  .dots-bg {
+    position:absolute; top:0; right:0;
+    width:200px; height:200px;
+    opacity:.12; pointer-events:none;
+  }
+
+  /* ══════════════ CONTACT ══════════════ */
+  .tile-contact {
+    background: linear-gradient(135deg,#1a1126,#0f1a2a);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .ci {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 11px;
+  }
+
+  .ci-icon {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+    text-decoration: none;
+    transition: transform .15s;
+  }
+  .ci-icon:hover { transform: scale(1.12); }
+
+  .ci-text {
+    font-size: 12.5px;
+    color: var(--muted);
+    word-break: break-all;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  a.ci-text:hover { color: var(--text); }
+
+  .connect-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 100px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-top: 14px;
+    transition: opacity .2s;
+    align-self: flex-start;
+  }
+  .connect-btn:hover { opacity:.82; }
+
+  /* ══════════════ ABOUT ══════════════ */
+  .tile-about {
+    background: linear-gradient(120deg,#16161f,#131024 60%,#0f1a1f);
+  }
+
+  .about-inner {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+  }
+
+  .about-head {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -.5px;
+    min-width: 180px;
+    background: linear-gradient(135deg,#f0eeff 20%,#7c6ef7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .about-line {
+    width: 1px;
+    min-height: 100px;
+    background: var(--border);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .about-body {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.88;
+    font-weight: 300;
+  }
+
+  /* ══════════════ SKILLS ══════════════ */
+  .tile-skills { background: var(--card2); }
+
+  .chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:2px; }
+
+  .chip {
+    font-size: 11.5px;
+    padding: 5px 13px;
+    border-radius: 100px;
+    font-weight: 500;
+    border: 1px solid;
+    cursor: default;
+    transition: transform .15s;
+  }
+  .chip:hover { transform:scale(1.07); }
+
+  .cp { background:rgba(124,110,247,.1); border-color:rgba(124,110,247,.35); color:#a89cf5; }
+  .co { background:rgba(232,108,58,.1);  border-color:rgba(232,108,58,.35);  color:#e8a07a; }
+  .ct { background:rgba(58,205,232,.1);  border-color:rgba(58,205,232,.35);  color:#6dd9e8; }
+  .cg { background:rgba(80,220,130,.1);  border-color:rgba(80,220,130,.35);  color:#70dc98; }
+
+  /* ══════════════ STATUS ══════════════ */
+  .tile-status {
+    background: linear-gradient(135deg,#0e1f15,#0a0a0f);
+    border-color: rgba(80,220,130,.22);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 5px;
+  }
+
+  .pulse-wrap { width:52px; height:52px; position:relative; margin-bottom:10px; }
+
+  .pulse-dot {
+    width:18px; height:18px;
+    background: var(--green);
+    border-radius: 50%;
+    position: absolute;
+    top:50%; left:50%;
+    transform: translate(-50%,-50%);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%  { box-shadow:0 0 0 0 rgba(80,220,130,.65); }
+    70% { box-shadow:0 0 0 17px rgba(80,220,130,0); }
+    100%{ box-shadow:0 0 0 0 rgba(80,220,130,0); }
+  }
+
+  .st-title {
+    font-family:'Syne',sans-serif;
+    font-size:15px;
+    font-weight:700;
+    color:var(--green);
+  }
+  .st-sub { font-size:12px; color:var(--muted); line-height:1.55; max-width:155px; }
+
+  /* ══════════════ PROJECT ══════════════ */
+  .tile-project {
+    background: linear-gradient(135deg,#1a1a26,#0f1f1f);
+  }
+
+  .proj-cat {
+    font-size:10px; letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--teal); margin-bottom:10px;
+  }
+
+  .proj-title {
+    font-family:'Syne',sans-serif;
+    font-size:20px; font-weight:700;
+    line-height:1.3; margin-bottom:12px;
+    padding-right:48px;
+  }
+
+  .proj-desc {
+    font-size:13.5px; color:var(--muted);
+    line-height:1.78; margin-bottom:16px;
+  }
+  .proj-desc strong { color:var(--text); font-weight:500; }
+
+  .proj-arrow {
+    position:absolute; top:26px; right:26px;
+    width:34px; height:34px;
+    border-radius:10px;
+    background:rgba(58,205,232,.1);
+    border:1px solid rgba(58,205,232,.25);
+    display:flex; align-items:center; justify-content:center;
+    font-size:16px; color:var(--teal);
+    transition:transform .2s, background .2s;
+  }
+  .tile-project:hover .proj-arrow { transform:rotate(45deg); background:rgba(58,205,232,.2); }
+
+  .ttags { display:flex; flex-wrap:wrap; gap:7px; }
+
+  .ttag {
+    font-size:11px; padding:4px 11px;
+    border-radius:6px;
+    background:rgba(58,205,232,.08);
+    border:1px solid rgba(58,205,232,.2);
+    color:var(--teal);
+  }
+
+  /* ══════════════ EDUCATION ══════════════ */
+  .tile-edu { background:linear-gradient(135deg,#1a1520,#0e1520); }
+
+  .edu-item {
+    padding:13px 0;
+    border-bottom:1px solid rgba(255,255,255,.05);
+  }
+  .edu-item:first-of-type { padding-top:4px; }
+  .edu-item:last-of-type  { border-bottom:none; padding-bottom:0; }
+
+  .edu-deg {
+    font-family:'Syne',sans-serif;
+    font-size:13.5px; font-weight:700;
+    margin-bottom:4px; line-height:1.35;
+  }
+
+  .edu-school {
+    font-size:11.5px; color:var(--muted);
+    margin-bottom:7px; line-height:1.5;
+  }
+
+  .edu-badge {
+    font-size:11px; padding:3px 10px;
+    border-radius:100px;
+    background:rgba(124,110,247,.1);
+    border:1px solid rgba(124,110,247,.25);
+    color:#a89cf5; display:inline-block;
+  }
+
+  /* ══════════════ CERTS ══════════════ */
+  .tile-cert { background:var(--card2); }
+
+  .cert-list { display:flex; flex-direction:column; gap:9px; margin-top:2px; }
+
+  .cert-item {
+    display:flex; align-items:center; gap:11px;
+    padding:11px 14px;
+    background:rgba(255,255,255,.03);
+    border-radius:11px;
+    border:1px solid rgba(255,255,255,.05);
+    transition:border-color .2s;
+  }
+  .cert-item:hover { border-color:rgba(124,110,247,.3); }
+
+  .cdot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .cert-item span { font-size:13px; color:var(--muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    max-width:1120px;
+    margin:26px auto 0;
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:16px;
+    border-top:1px solid rgba(255,255,255,.05);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  footer p  { font-size:12px; color:var(--muted); }
+  footer a  { font-size:12px; color:var(--accent); text-decoration:none; }
+  footer a:hover { text-decoration:underline; }
+
+  /* ══════════════ RESPONSIVE ══════════════ */
+
+  /* Tablet ≤ 900px */
+  @media (max-width:900px) {
+    .nav-links li:not(:last-child) { display:none; }
+    .r-2-1  { grid-template-columns:1fr; }
+    .r-edu  { grid-template-columns:1fr; }
+    .tile-hero { padding:30px 28px; }
+    .about-head { font-size:22px; min-width:150px; }
+  }
+
+  /* Phone ≤ 600px */
+  @media (max-width:600px) {
+    body { padding:12px 11px 44px; }
+    .nav-links { display:none; }
+    .r-2-1, .r-edu { grid-template-columns:1fr; }
+    .tile { padding:22px 18px; }
+    .tile-hero { padding:24px 20px; }
+    .hero-name { font-size:34px; }
+    .hero-desc { font-size:13.5px; }
+    .about-inner { flex-direction:column; gap:12px; }
+    .about-line  { width:40px; height:1px; min-height:unset; }
+    .about-head  { font-size:21px; min-width:unset; }
+    footer { flex-direction:column; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="logo" href="#">VM</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#project">Project</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="mailto:imvaishnavi02@email.com" class="nav-hire">Hire Me ↗</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <!-- ════ ROW 1 — Hero + Contact ════ -->
+  <div class="row r-2-1">
+
+    <!-- HERO -->
+    <div class="tile tile-hero">
+      <svg class="dots-bg" viewBox="0 0 200 200" fill="none">
+        <circle cx="20" cy="20" r="2" fill="#7c6ef7"/><circle cx="60" cy="20" r="2" fill="#7c6ef7"/><circle cx="100" cy="20" r="2" fill="#7c6ef7"/><circle cx="140" cy="20" r="2" fill="#7c6ef7"/><circle cx="180" cy="20" r="2" fill="#7c6ef7"/>
+        <circle cx="20" cy="60" r="2" fill="#7c6ef7"/><circle cx="60" cy="60" r="2" fill="#7c6ef7"/><circle cx="100" cy="60" r="2" fill="#7c6ef7"/><circle cx="140" cy="60" r="2" fill="#7c6ef7"/><circle cx="180" cy="60" r="2" fill="#7c6ef7"/>
+        <circle cx="20" cy="100" r="2" fill="#7c6ef7"/><circle cx="60" cy="100" r="2" fill="#7c6ef7"/><circle cx="100" cy="100" r="2" fill="#7c6ef7"/><circle cx="140" cy="100" r="2" fill="#7c6ef7"/><circle cx="180" cy="100" r="2" fill="#7c6ef7"/>
+        <circle cx="20" cy="140" r="2" fill="#7c6ef7"/><circle cx="60" cy="140" r="2" fill="#7c6ef7"/><circle cx="100" cy="140" r="2" fill="#7c6ef7"/><circle cx="140" cy="140" r="2" fill="#7c6ef7"/><circle cx="180" cy="140" r="2" fill="#7c6ef7"/>
+        <circle cx="20" cy="180" r="2" fill="#7c6ef7"/><circle cx="60" cy="180" r="2" fill="#7c6ef7"/><circle cx="100" cy="180" r="2" fill="#7c6ef7"/><circle cx="140" cy="180" r="2" fill="#7c6ef7"/><circle cx="180" cy="180" r="2" fill="#7c6ef7"/>
+      </svg>
+      <div class="badge">Data Analyst &amp; AI Developer</div>
+      <h1 class="hero-name">Vaishnavi<br>Mohe</h1>
+      <p class="hero-desc">Detail-oriented fresher from Mumbai pursuing B.E. in Artificial Intelligence &amp; Data Science — crafting AI-powered solutions through Python, SQL, Power BI and deep learning, turning raw data into real decisions.</p>
+      <div class="social-row">
+        <a class="soc-btn soc-gh" href="https://github.com/vaishumohe" target="_blank" rel="noopener">
+          <span class="soc-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </span>
+          GitHub
+        </a>
+        <a class="soc-btn soc-li" href="https://www.linkedin.com/in/vaishnavi-mohe" target="_blank" rel="noopener">
+          <span class="soc-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </span>
+          LinkedIn
+        </a>
+        <a class="soc-btn soc-wa" href="https://wa.me/918379989912" target="_blank" rel="noopener">
+          <span class="soc-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          </span>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="tile tile-contact" id="contact">
+      <div class="lbl">Get in touch</div>
+      <div>
+        <div class="ci">
+          <a class="ci-icon" href="mailto:imvaishnavi02@email.com" style="background:rgba(124,110,247,.1);border:1px solid rgba(124,110,247,.25);">📧</a>
+          <a class="ci-text" href="mailto:imvaishnavi02@email.com">imvaishnavi02@email.com</a>
+        </div>
+        <div class="ci">
+          <a class="ci-icon" href="https://wa.me/918379989912" target="_blank" rel="noopener" style="background:rgba(80,220,130,.1);border:1px solid rgba(80,220,130,.25);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#50dc82"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          </a>
+          <a class="ci-text" href="https://wa.me/918379989912" target="_blank" rel="noopener">+91 8379989912 (WhatsApp)</a>
+        </div>
+        <div class="ci">
+          <a class="ci-icon" href="https://www.linkedin.com/in/vaishnavi-mohe" target="_blank" rel="noopener" style="background:rgba(58,205,232,.1);border:1px solid rgba(58,205,232,.25);">🔗</a>
+          <a class="ci-text" href="https://www.linkedin.com/in/vaishnavi-mohe" target="_blank" rel="noopener">linkedin.com/in/vaishnavi-mohe</a>
+        </div>
+        <div class="ci">
+          <a class="ci-icon" href="https://github.com/vaishumohe" target="_blank" rel="noopener" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#a89cf5"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <a class="ci-text" href="https://github.com/vaishumohe" target="_blank" rel="noopener">github.com/vaishumohe</a>
+        </div>
+        <div class="ci">
+          <div class="ci-icon" style="background:rgba(232,108,58,.1);border:1px solid rgba(232,108,58,.25);">📍</div>
+          <span class="ci-text">Mumbai, Maharashtra, India</span>
+        </div>
+      </div>
+      <a class="connect-btn" href="mailto:imvaishnavi02@email.com">Let's Connect ↗</a>
+    </div>
+
+  </div>
+
+  <!-- ════ ROW 2 — About Me ════ -->
+  <div class="row r-1" id="about">
+    <div class="tile tile-about">
+      <div class="lbl">About Me</div>
+      <div class="about-inner">
+        <div class="about-head">Who am<br>I, really?</div>
+        <div class="about-line"></div>
+        <p class="about-body">
+          I'm Vaishnavi — a passionate AI &amp; Data Science student from Mumbai with a genuine love for turning messy data into meaningful stories. I completed my Diploma in Computer Science &amp; Engineering at Siddhivinayak Technical Campus, Shegaon, before stepping into my B.E. in Artificial Intelligence &amp; Data Science at N.Y.S.S. Datta Meghe College of Engineering, Airoli. My core strengths lie in Python, SQL, and Power BI, and I've already built a full end-to-end AI analytics platform as my major project — a Voice of Customer Intelligence system that uses deep learning and NLP to analyse thousands of real customer calls and surface business KPIs. I thrive at the crossroads of machine learning, data visualisation, and real-world problem solving. I'm actively looking for a data analyst or AI developer internship where I can contribute, learn, and grow fast.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ ROW 3 — Skills + Availability ════ -->
+  <div class="row r-2-1" id="skills">
+
+    <div class="tile tile-skills">
+      <div class="lbl">Skills &amp; Tools</div>
+      <div class="chips">
+        <span class="chip cp">Python</span>
+        <span class="chip cp">SQL / MySQL</span>
+        <span class="chip co">Power BI</span>
+        <span class="chip co">Excel</span>
+        <span class="chip ct">Pandas</span>
+        <span class="chip ct">NumPy</span>
+        <span class="chip ct">Matplotlib</span>
+        <span class="chip ct">TensorFlow</span>
+        <span class="chip cg">Machine Learning</span>
+        <span class="chip cg">Deep Learning</span>
+        <span class="chip cg">CNN</span>
+        <span class="chip cp">BERT NLP</span>
+        <span class="chip co">Whisper AI</span>
+        <span class="chip ct">ETL</span>
+        <span class="chip cg">EDA</span>
+        <span class="chip cp">Data Visualization</span>
+        <span class="chip co">MFCC</span>
+        <span class="chip ct">AI-Assisted Dev</span>
+        <span class="chip cg">Data Cleaning</span>
+        <span class="chip cp">Data Mining</span>
+      </div>
+    </div>
+
+    <div class="tile tile-status">
+      <div class="pulse-wrap"><div class="pulse-dot"></div></div>
+      <div class="st-title">Open to Internships</div>
+      <p class="st-sub">Actively seeking data analyst &amp; AI developer internship opportunities in 2025.</p>
+    </div>
+
+  </div>
+
+  <!-- ════ ROW 4 — Featured Project ════ -->
+  <div class="row r-1" id="project">
+    <div class="tile tile-project">
+      <div class="proj-arrow">↗</div>
+      <div class="proj-cat">Featured Project — 2025</div>
+      <div class="proj-title">Voice of Customer Intelligence Platform</div>
+      <p class="proj-desc">
+        An end-to-end analytics system that transforms customer call recordings into actionable business intelligence.
+        Uses <strong>Whisper AI</strong> for speech-to-text transcription, a <strong>Speech Emotion Recognition</strong> model built
+        with MFCC features and deep learning to classify emotions (angry, happy, sad, neutral), and
+        <strong>BERT-based NLP</strong> for sentiment analysis. A structured SQL dataset powers KPI analytics —
+        Customer Satisfaction Score (CSAT), negative call rate, and risk detection — all visualised in an
+        interactive <strong>Power BI dashboard</strong>.
+      </p>
+      <div class="ttags">
+        <span class="ttag">Python</span>
+        <span class="ttag">Whisper AI</span>
+        <span class="ttag">BERT NLP</span>
+        <span class="ttag">Deep Learning</span>
+        <span class="ttag">MFCC</span>
+        <span class="ttag">SQL</span>
+        <span class="ttag">Power BI</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ ROW 5 — Education + Certifications ════ -->
+  <div class="row r-edu" id="education">
+
+    <div class="tile tile-edu">
+      <div class="lbl">Education</div>
+
+      <div class="edu-item">
+        <div class="edu-deg">B.E. — Artificial Intelligence &amp; Data Science (AIDS)</div>
+        <div class="edu-school">N.Y.S.S. Datta Meghe College of Engineering, Airoli, Thane &nbsp;·&nbsp; Expected 2027</div>
+        <span class="edu-badge">CGPA 7.96 / 10</span>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-deg">Diploma — Computer Science &amp; Engineering</div>
+        <div class="edu-school">Siddhivinayak Technical Campus, Shegaon &nbsp;·&nbsp; 2023</div>
+        <span class="edu-badge">75%</span>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-deg">SSC — Secondary School (10th)</div>
+        <div class="edu-school">Shri A.K. National High School &amp; Junior College &nbsp;·&nbsp; 2019</div>
+        <span class="edu-badge">75%</span>
+      </div>
+    </div>
+
+    <div class="tile tile-cert">
+      <div class="lbl">Certifications</div>
+      <div class="cert-list">
+        <div class="cert-item">
+          <div class="cdot" style="background:var(--accent);"></div>
+          <span>Power BI &mdash; Microsoft</span>
+        </div>
+        <div class="cert-item">
+          <div class="cdot" style="background:var(--orange);"></div>
+          <span>Data Analytics Job Simulation</span>
+        </div>
+        <div class="cert-item">
+          <div class="cdot" style="background:var(--teal);"></div>
+          <span>Cloud Computing</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- /page -->
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Vaishnavi Mohe &nbsp;·&nbsp; Mumbai, India</p>
+  <div style="display:flex;gap:16px;align-items:center;">
+    <a href="https://github.com/vaishumohe" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://wa.me/918379989912" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="mailto:imvaishnavi02@email.com">Email</a>
+  </div>
+</footer>
+
+</body>
+</html>
